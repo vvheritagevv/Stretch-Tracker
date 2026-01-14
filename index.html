@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StretchTracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0c10">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <header class="header">
+    <div class="title">
+      <h1>StretchTracker</h1>
+      <p class="sub">7-day stretching routine + daily tracking (offline)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card top-card">
+      <div class="top-row">
+        <div>
+          <div class="label">Today</div>
+          <div id="todayLine" class="big"></div>
+          <div id="dayLine" class="muted"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Completion</div>
+            <div id="completionLine" class="big">0%</div>
+          </div>
+          <div class="stat">
+            <div class="label">Streak</div>
+            <div id="streakLine" class="big">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="control">
+          <span>Pick a day</span>
+          <select id="dayPicker"></select>
+        </label>
+
+        <button id="clearTodayBtn" class="btn secondary" type="button">
+          Clear today
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="routineTitle">Routine</h2>
+      <div id="list" class="list"></div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Data is stored only in your browser (localStorage). No sign-in.
+      </p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js");
+    });
+  }
+</script>
+</body>
+</html>
